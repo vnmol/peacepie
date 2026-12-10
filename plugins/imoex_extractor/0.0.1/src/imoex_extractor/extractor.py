@@ -14,7 +14,7 @@ class Extractor:
         sender = msg.get('sender')
         if command == 'start':
             await self.start(sender)
-        if command == 'get_imoex':
+        elif command == 'get_imoex':
             await self.get_imoex(sender)
         else:
             return False
@@ -55,6 +55,7 @@ async def get_index_data(session):
             analytics_data = data.get('analytics').get('data')
             df = pd.DataFrame(analytics_data, columns=data.get('analytics').get('columns'))
             df = df[['ticker', 'weight']]
+            df['weight'] = (df['weight'] / 100).round(4)
             return till_date, df
     except aiohttp.ClientError as e:
         logging.error(f"Error receiving index data: {e}")
